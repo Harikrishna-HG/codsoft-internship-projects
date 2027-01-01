@@ -4,6 +4,10 @@ const cors = require('cors');
 const jobCards = require('./routes/jobCards');
 require('dotenv').config();
 
+if (!process.env.MONGODB_URI) {
+  throw new Error('MONGODB_URI is not set. Copy .env.example to .env and fill it in.');
+}
+
 const app = express();
 
 app.use(cors());

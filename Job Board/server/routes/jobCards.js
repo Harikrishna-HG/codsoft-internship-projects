@@ -26,7 +26,8 @@ router.post('/', async (req, res) => {
     await job.save();
     res.status(201).send(job);
   } catch (err) {
-    res.status(400).send(err);
+    console.error(err);
+    res.status(400).json({ error: 'Invalid job card' });
   }
 });
 
@@ -36,7 +37,8 @@ router.get('/', async (req, res) => {
     const jobCards = await JobCard.find();
     res.json(jobCards);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Internal Server Error' });
   }
 });
 
